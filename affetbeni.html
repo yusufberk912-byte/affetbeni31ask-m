@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Çok Seviyorum ❤️</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fce4ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 550px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 { color: #d81b60; margin-bottom: 15px; }
+        p { color: #555; line-height: 1.6; font-size: 1.1em; }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Son Ekran */
+        #finalContent {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        .love-letter {
+            text-align: left;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #d81b60;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .gif-main {
+            width: 180px;
+            margin-bottom: 20px;
+        }
+
+        /* Havada uçuşan gifler */
+        .floating-gif {
+            position: fixed;
+            width: 100px;
+            z-index: 1;
+            pointer-events: none;
+            animation: float 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN3Y3I5ZzNidmZ0bmhicnZpYm50NmZpbmFsc2FkZ2lmJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/OPU6wUKARAOztu6S24/giphy.gif" class="gif-main">
+        <h1>Canım Sevgilim...</h1>
+        <p>
+            Biliyorum, seni çok kırdım ve aynı hataları tekrar ederek sabrını zorladım. 
+            Yaptığım her şey için, o tekrarladığım tüm hatalar için çok ama çok pişmanım. 
+            Seni kaybetme korkusu bana ne kadar büyük bir hata yaptığımı gösterdi. <br><br>
+            <b>Söz veriyorum, bu hataların tekrarı olmayacak.</b> Beni affeder misin?
+        </p>
+
+        <div class="btn-container">
+            <button id="yesBtn">Evet, Affettim ❤️</button>
+            <button id="noBtn">Hayır!</button>
+        </div>
+    </div>
+
+    <div class="container" id="finalContent">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXN6ZzR0b3R3bmZ6eXN6ZzR0b3R3bmZ6eXN6ZzR0b3R3bmZ6eXN6ZzR0b3R3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTfux6i4t1tq6I/giphy.gif" class="gif-main">
+        <h1>SENİ ÇOK SEVİYORUM!</h1>
+        <div class="love-letter">
+            Ve bilmeni isterim ki, gözlerim her yerde seni arıyor. Kalabalık caddelerde, sessiz yağmurlu akşamın yalnızlığında, her gülen yüzde, her melodide sen varsın. Seni ilk gördüğüm o an, sanki dünya durdu. İşte o an, seni gördüğüm, seni bir kez daha şansımı hak etmişim dedim. Benim için herkes sensin.
+        </div>
+        <p style="margin-top:20px; font-weight:bold; color:#d81b60;">İyi ki varsın, bir tanem... ❤️</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainCard = document.getElementById('mainCard');
+        const finalContent = document.getElementById('finalContent');
+
+        let yesFontSize = 18;
+
+        // Hayır'a basınca Evet büyür
+        noBtn.addEventListener('click', () => {
+            yesFontSize += 25;
+            yesBtn.style.fontSize = yesFontSize + 'px';
+            yesBtn.style.padding = (yesFontSize / 1.5) + 'px ' + (yesFontSize * 1.5) + 'px';
+            
+            const randomTexts = ["Emin misin?", "Yapma lütfen...", "Bir daha düşün?", "Affet beni :(", "Üzülürüm ama..."];
+            noBtn.innerText = randomTexts[Math.floor(Math.random() * randomTexts.length)];
+        });
+
+        // Evet'e basınca olacaklar
+        yesBtn.addEventListener('click', () => {
+            mainCard.style.display = 'none';
+            finalContent.style.display = 'block';
+            document.body.style.backgroundColor = '#ffc1cc';
+
+            // Dudu Bubu giflerini yağdır
+            for(let i=0; i<15; i++) {
+                createGif();
+            }
+        });
+
+        function createGif() {
+            const gif = document.createElement('img');
+            // Dudu Bubu Aşk Gifleri
+            const gifLinks = [
+                "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHRmdXN6bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif",
+                "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHRmdXN6bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5bmZ5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KZTvX1I7lVv68/giphy.gif"
+            ];
+            
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExczRzZzR0b3R3bmZ6eXN6ZzR0b3R3bmZ6eXN6ZzR0b3R3bmZ6eXN6ZzR0b3R3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/kZzHUXBKfS7fO/giphy.gif"; 
+            gif.classList.add('floating-gif');
+            gif.style.left = Math.random() * 100 + "vw";
+            gif.style.top = Math.random() * 100 + "vh";
+            gif.style.animationDelay = Math.random() * 2 + "s";
+            document.body.appendChild(gif);
+        }
+    </script>
+</body>
+</html>
